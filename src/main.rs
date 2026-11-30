@@ -457,7 +457,7 @@ async fn run_serve(bind: SocketAddr, target: SocketAddr, key: [u8; 32], accel_ba
     let accel = Arc::new(PayloadAccelerator::new(accel_backend, &key));
     tracing::info!(%bind, %target, backend = ?accel.backend(), "starting bonded tunnel server");
 
-    agg_tcp::tcp_server(bind, move |stream| {
+    tcp_server(bind, move |stream| {
         let accel = Arc::clone(&accel);
         async move {
             if let Err(e) = handle_serve_connection(stream, target, accel).await {
@@ -522,7 +522,7 @@ async fn run_gateway_serve(
     let tun = tun_gateway::create_tun_device(tun_addr, tun_prefix, mtu)?;
     tracing::info!(%bind, %tun_addr, tun_prefix, mtu, backend = ?accel.backend(), qos_enabled = qos.is_some(), "starting TUN gateway server");
 
-    agg_tcp::tcp_server(bind, move |stream| {
+    tcp_server(bind, move |stream| {
         let accel = Arc::clone(&accel);
         let tun = Arc::clone(&tun);
         let quality = Arc::new(QualityTracker::new());
@@ -701,5 +701,17 @@ mod power_profile_tests {
     #[test]
     fn unknown_value_is_rejected() {
         assert!(PowerProfile::parse("turbo-mode").is_err());
+    }
+}
+
+/// aggligator-transport-tcp 0.6 で廃止された `tcp_server` 相当(`tcp_listen` で受けて接続ごとに spawn)。
+async fn tcp_server<F>(addr: SocketAddr, work_fn: impl Fn(aggligator::alc::Stream) -> F + Send + 'static) -> std::io::Result<()>
+where
+    F: std::future::Future<Output = ()> + Send + 'static,
+{
+    let listener = agg_tcp::tcp_listen(addr).await?;
+    loop {
+        let stream = listener.accept().await?;
+        tokio::spawn(work_fn(stream));
     }
 }

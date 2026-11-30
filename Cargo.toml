@@ -11,8 +11,8 @@ name = "rs-linkfusion"
 path = "src/main.rs"
 
 [dependencies]
-aggligator = "0.9"
-aggligator-transport-tcp = { version = "0.2", default-features = false }
+aggligator = "0.12"
+aggligator-transport-tcp = { version = "0.6", default-features = false }
 rs-smarttcp = { path = "../RS-SmartTCP" }
 tokio = { version = "1", features = ["full"] }
 clap = { version = "4", features = ["derive", "env"] }

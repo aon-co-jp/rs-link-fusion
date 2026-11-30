@@ -34,8 +34,8 @@ serde_json = "1"
 chrono = { version = "0.4", features = ["serde"] }
 simple-dns = "0.13"
 toml = "1.2"
-eframe = { version = "0.32", optional = true }
-egui = { version = "0.32", optional = true }
+eframe = { version = "0.37", optional = true }
+egui = { version = "0.37", optional = true }
 
 # ★ ここに GPU 関連の依存を追加 ★
 opencuda-core = { path = "../open-cuda/crates/opencuda-core" }

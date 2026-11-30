@@ -28,7 +28,7 @@ poly1305 = "0.9"
 subtle = "2"
 rand = "0.10"
 tun-rs = { version = "2", features = ["async_tokio"], optional = true }
-ndt7-client = "0.1"
+ndt7-client = "0.3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 chrono = { version = "0.4", features = ["serde"] }

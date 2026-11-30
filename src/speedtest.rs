@@ -206,14 +206,13 @@ pub async fn watch(label: String, history_path: &Path, interval: std::time::Dura
 async fn run_mlab_measurement(label: String, history_path: &Path) -> Result<SpeedTestRecord> {
     let environment = detect_environment()?;
 
-    let client = ClientBuilder::new("rs-linkfusion", env!("CARGO_PKG_VERSION")).build();
-    let targets = client.locate_test_targets().await.context("M-Lab Locate APIから近隣サーバーを取得できませんでした")?;
+    let mut client = ClientBuilder::new("rs-linkfusion", env!("CARGO_PKG_VERSION")).build();
 
     let mut download_mbps = 0.0;
     let mut min_rtt_ms = None;
-    if let Some(url) = &targets.download_url {
-        let mut rx = client.start_download(url).await.context("ndt7ダウンロードテストの開始に失敗しました")?;
-        while let Some(result) = rx.recv().await {
+    {
+        let mut rx = client.start_download(None).await.context("ndt7ダウンロードテストの開始に失敗しました")?;
+        while let Some(result) = rx.rx.recv().await {
             let m = result?;
             if m.origin == Some(Origin::Client) {
                 if let Some(app) = &m.app_info {
@@ -233,9 +232,9 @@ async fn run_mlab_measurement(label: String, history_path: &Path) -> Result<Spee
     }
 
     let mut upload_mbps = 0.0;
-    if let Some(url) = &targets.upload_url {
-        let mut rx = client.start_upload(url).await.context("ndt7アップロードテストの開始に失敗しました")?;
-        while let Some(result) = rx.recv().await {
+    {
+        let mut rx = client.start_upload(None).await.context("ndt7アップロードテストの開始に失敗しました")?;
+        while let Some(result) = rx.rx.recv().await {
             let m = result?;
             if m.origin == Some(Origin::Server) {
                 if let Some(tcp) = &m.tcp_info {

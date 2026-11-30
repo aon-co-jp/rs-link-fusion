@@ -273,7 +273,7 @@ fn derive_poly1305_key(key: &[u8; 32], nonce_bytes: &[u8]) -> [u8; 32] {
     use chacha20::ChaCha20;
 
     let mut block = [0u8; 64];
-    let mut cipher = ChaCha20::new(key.into(), nonce_bytes.into());
+    let mut cipher = ChaCha20::new(key.into(), &<[u8; 12]>::try_from(nonce_bytes).expect("12-byte nonce").into());
     cipher.apply_keystream(&mut block);
     let mut poly_key = [0u8; 32];
     poly_key.copy_from_slice(&block[..32]);

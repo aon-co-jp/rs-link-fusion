@@ -20,10 +20,9 @@
 //! (`gpu_poly1305_construction_matches_chacha20poly1305_reference`)。
 
 use chacha20poly1305::{
-    aead::{Aead, KeyInit, OsRng},
+    aead::{Aead, KeyInit},
     ChaCha20Poly1305, Key, Nonce,
 };
-use rand::RngCore;
 use std::io::Read;
 use std::sync::Arc;
 use subtle::ConstantTimeEq;
@@ -96,7 +95,7 @@ impl PayloadAccelerator {
 
     pub fn generate_key() -> [u8; 32] {
         let mut key = [0u8; 32];
-        OsRng.fill_bytes(&mut key);
+        rand::fill(&mut key);
         key
     }
 
@@ -108,7 +107,7 @@ impl PayloadAccelerator {
     pub fn seal(&self, plaintext: &[u8]) -> anyhow::Result<Vec<u8>> {
         let compressed = deflate_compress(plaintext)?;
         let mut nonce_bytes = [0u8; 12];
-        rand::thread_rng().fill_bytes(&mut nonce_bytes);
+        rand::fill(&mut nonce_bytes);
 
         let ciphertext = match self.backend {
             AccelBackend::Gpu => {

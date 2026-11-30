@@ -120,11 +120,11 @@ impl RsLinkFusionApp {
 }
 
 impl eframe::App for RsLinkFusionApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, root: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.drain_events();
-        ctx.request_repaint_after(Duration::from_millis(500));
+        root.ctx().request_repaint_after(Duration::from_millis(500));
 
-        egui::CentralPanel::default().show(ctx, |ui| {
+        egui::CentralPanel::default().show_inside(root, |ui| {
             ui.heading("RS-LinkFusion");
             ui.separator();
 

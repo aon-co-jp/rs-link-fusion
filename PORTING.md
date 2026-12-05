@@ -261,3 +261,9 @@ tokio::try_join!(to_agg, to_local)?;
 **English**: Updated: rand 0.10, toml 1.2, simple-dns 0.13, chacha20poly1305 0.11, chacha20 0.10, poly1305 0.9, aggligator 0.12 / transport-tcp 0.6 (the removed `tcp_server` was rebuilt on `tcp_listen`). 19 `cargo test` tests pass; a local loopback `serve` + `connect` with an encryption key served an HTTP response through `curl` (multi-NIC not tested). Open: ndt7-client 0.3 (API changed, `speedtest.rs` needs a rewrite) and eframe/egui 0.37 (`gui` feature). **Direction (user instruction)**: to stop frequent vulnerability fixes, reduce external crates and write them in-house in Rust (with RPoem/RPoRea where needed), using whichever is better. Start with the lightest dependencies (the ndt7 speed test, thin crypto wrappers).
 - **2026-11-30 22:30 追記 / Update**: ndt7-client 0.3 へ更新(`locate_test_targets` は廃止、`start_download(None)`/`start_upload(None)` が最寄りサーバーを自動選択、結果は `TestHandle.rx`)。`cargo check`・`cargo test` 19件は成功、**実際のM-Lab測定は未実行(未確認)**。残り=eframe/egui 0.37(`gui`)。*Updated to ndt7-client 0.3 (`locate_test_targets` removed; `start_download(None)`/`start_upload(None)` auto-pick the nearest server; results via `TestHandle.rx`). Check and 19 tests pass; a real M-Lab measurement was not run (unverified). Open: eframe/egui 0.37 (`gui`).*
 - **2026-12-01 追記 / Update**: eframe/egui 0.37 へ更新済み(`App::ui`・`show_inside`)。`gui` 機能つきで試験19件成功。実デスクトップでの表示は未確認。*eframe/egui 0.37 done (`App::ui`, `show_inside`); 19 tests pass with `gui`; real desktop rendering unverified.*
+
+## 2026-12-05 Windows インストーラー / Windows installer
+
+**日本語**: アンインストールは `{app}` フォルダーごと消さず、利用者のデータと設定を残します。CI に `.exe` の手順を追加しましたが、ビルドが以前から `opencuda-core` が見つからず失敗するため、`.exe` は未作成です。
+
+**English**: Uninstall no longer deletes the whole app folder, so user data and settings are kept. An `.exe` step was added to CI, but the build already fails (`opencuda-core` not found), so no `.exe` exists yet.

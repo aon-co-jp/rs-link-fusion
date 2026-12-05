@@ -55,6 +55,23 @@ jobs:
         with:
           name: rs-linkfusion-windows-x86_64
           path: rs-linkfusion-windows-x86_64.zip
+      - name: Build Windows installer (.exe, Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $dst = "target\release\rs-linkfusion.exe"
+          if (-not (Test-Path $dst)) {
+            $built = Get-ChildItem -Recurse -Filter "rs-linkfusion.exe" | Where-Object { $_.Directory.Name -eq "release" } | Select-Object -First 1
+            New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
+            Copy-Item $built.FullName $dst
+          }
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" "/O$PWD\installer-out" "/Frs-linkfusion-windows-x86_64-setup" "installer\windows\rs-link-fusion.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rs-linkfusion-windows-x86_64-setup
+          path: installer-out/rs-linkfusion-windows-x86_64-setup.exe
 
   release:
     name: GitHub Releaseへ添付
@@ -68,3 +85,4 @@ jobs:
           files: |
             rs-linkfusion-linux-x86_64/rs-linkfusion-linux-x86_64.tar.gz
             rs-linkfusion-windows-x86_64/rs-linkfusion-windows-x86_64.zip
+            rs-linkfusion-windows-x86_64-setup/rs-linkfusion-windows-x86_64-setup.exe

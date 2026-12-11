@@ -26,7 +26,7 @@ chacha20poly1305 = "0.11"
 chacha20 = "0.10"
 poly1305 = "0.9"
 subtle = "2"
-rand = "0.10"
+rand = { package = "rstd-rand", git = "https://github.com/aon-co-jp/RStd" }  # rstd (0.10)
 tun-rs = { version = "2", features = ["async_tokio"], optional = true }
 ndt7-client = "0.3"
 serde = { version = "1", features = ["derive"] }

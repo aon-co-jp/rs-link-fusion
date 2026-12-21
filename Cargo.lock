@@ -3264,9 +3264,9 @@ dependencies = [
 name = "opencuda-core"
 version = "0.4.1"
 dependencies = [
- "anyhow",
  "half",
- "thiserror 2.0.19",
+ "rstd-anyhow",
+ "rstd-thiserror",
  "tracing",
 ]
 
@@ -3274,8 +3274,8 @@ dependencies = [
 name = "opencuda-directx"
 version = "0.4.1"
 dependencies = [
- "anyhow",
  "opencuda-core",
+ "rstd-anyhow",
  "tracing",
  "windows 0.101.0",
 ]
@@ -3986,20 +3986,25 @@ version = "0.2.0"
 dependencies = [
  "chacha20poly1305",
  "open_raid_z_core",
- "rand 0.10.2",
  "rcgen",
+ "rstd-rand",
  "zfs_accel_hlsl",
 ]
 
 [[package]]
+name = "rstd-anyhow"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RStd#de62518f9f6b4254e0a0c064f541c74e680122ef"
+
+[[package]]
 name = "rstd-crypto"
 version = "0.1.0"
-source = "git+https://github.com/aon-co-jp/RStd#bb748fe4cae9a75ca66825cbed4669256011559e"
+source = "git+https://github.com/aon-co-jp/RStd#de62518f9f6b4254e0a0c064f541c74e680122ef"
 
 [[package]]
 name = "rstd-rand"
 version = "0.1.0"
-source = "git+https://github.com/aon-co-jp/RStd#bb748fe4cae9a75ca66825cbed4669256011559e"
+source = "git+https://github.com/aon-co-jp/RStd#de62518f9f6b4254e0a0c064f541c74e680122ef"
 dependencies = [
  "rstd-crypto",
 ]
@@ -4007,7 +4012,7 @@ dependencies = [
 [[package]]
 name = "rstd-thiserror"
 version = "0.1.0"
-source = "git+https://github.com/aon-co-jp/RStd#bb748fe4cae9a75ca66825cbed4669256011559e"
+source = "git+https://github.com/aon-co-jp/RStd#de62518f9f6b4254e0a0c064f541c74e680122ef"
 
 [[package]]
 name = "rustc-hash"
@@ -4263,9 +4268,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.151"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
